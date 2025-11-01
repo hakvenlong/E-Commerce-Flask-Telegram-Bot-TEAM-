@@ -3,17 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact Us</title>
+  <title>Contact Us | Chhin Shop</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body {
-      background-color: #f8f9fa;
+      font-family: 'Inter', sans-serif;
+      background: #f8f9fa;
+      color: #333;
     }
-    .contact-section {
+    .contact-card {
       background: white;
-      padding: 60px 30px;
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin: 60px auto;
+      max-width: 900px;
+    }
+    .info-side {
+      background: #0ea5e9;
+      color: white;
+      padding: 2.5rem;
+    }
+    .info-side h2 {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .info-side p, .info-side li {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      margin-bottom: 0.5rem;
+    }
+    .info-side ul {
+      list-style: none;
+      padding: 0;
+    }
+    .info-side li:before {
+      content: "→ ";
+      font-weight: bold;
+    }
+    .form-side {
+      padding: 2.5rem;
+    }
+    .form-control {
+      border-radius: 8px;
+      padding: 0.75rem;
+      border: 1.5px solid #ddd;
+    }
+    .form-control:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+    }
+    .btn-send {
+      background: #0ea5e9;
+      color: white;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+    }
+    .btn-send:hover {
+      background: #0284c7;
+    }
+    @media (max-width: 768px) {
+      .contact-card { margin: 30px auto; }
+      .info-side, .form-side { padding: 2rem; }
+      .info-side { border-radius: 12px 12px 0 0; }
     }
   </style>
 </head>
@@ -22,45 +77,47 @@
   <!-- Navbar -->
   {% include 'layout/navbar.html' %}
 
-  <!-- Contact Section -->
-  <div class="container"  style="margin:60px auto">
-    <div class="contact-section row">
-      <!-- Contact Info -->
-      <div class="col-12 col-md-5 mb-4 mb-md-0">
+  <!-- Contact Card -->
+  <div class="container">
+    <div class="contact-card row g-0">
+      
+      <!-- Left: Info -->
+      <div class="col-md-5 info-side">
         <h2>Contact Us</h2>
-        <p>If you have any questions, feel free to reach out to us.</p>
-        <ul class="list-unstyled">
+        <p>Have questions? We're here to help.</p>
+        <ul>
           <li><strong>Email:</strong> SU2@myshop.com</li>
           <li><strong>Phone:</strong> +855 10 94 77 90</li>
-          <li><strong>Address:</strong> Street 123, Phnom Penh, Cambodia</li>
+          <li><strong>Address:</strong> Street 123, Phnom Penh</li>
         </ul>
-        <p>We're available Monday to Saturday, 8AM – 6PM.</p>
+        <p>Monday – Saturday, 8AM – 6PM</p>
       </div>
 
-      <!-- Contact Form -->
-      <div class="col-12 col-md-7">
+      <!-- Right: Form -->
+      <div class="col-md-7 form-side">
         <form>
           <div class="mb-3">
-            <label for="name" class="form-label">Your Name</label>
-            <input type="text" class="form-control" id="name" required />
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" required />
           </div>
           <div class="mb-3">
-            <label for="email" class="form-label">Your Email</label>
-            <input type="email" class="form-control" id="email" required />
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required />
           </div>
           <div class="mb-3">
-            <label for="message" class="form-label">Your Message</label>
-            <textarea class="form-control" id="message" rows="5" required></textarea>
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4" required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn-send">Send Message</button>
         </form>
       </div>
     </div>
   </div>
 
-  {#  footer  #}
-    {% include 'layout/footer.html' %}
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <!-- Footer -->
+  {% include 'layout/footer.html' %}
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

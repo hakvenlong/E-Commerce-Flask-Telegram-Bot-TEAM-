@@ -74,8 +74,8 @@ def messageToTelegram():
     data = request.get_json()
     size = len(data)
 
-    token = "8107094095:AAEjOy74ZK15lso3dTfqhMBWPsGHhopl2wY"
-    chat_id = "@SU2_group_c"
+    token = "8480118774:AAGMx_JaygJ0gS9hwaR03tI-pYFfSuwaYpc"
+    chat_id = "1120172604"
     cart_list = []
 
     for i in range(size-1):
